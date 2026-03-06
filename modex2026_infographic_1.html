@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODEX 2026 — 물류자동화 박람회</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b12;
+    --surface: #0d1520;
+    --accent: #00e5ff;
+    --accent2: #ff6b00;
+    --accent3: #39ff14;
+    --text: #e8f4f8;
+    --muted: #5a7a8a;
+    --card: #0f1e2e;
+    --border: rgba(0,229,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px 40px;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.7; }
+    50% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.92rem;
+    padding: 6px 16px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(96px, 16vw, 190px);
+    letter-spacing: 8px;
+    line-height: 0.9;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-title .main-word {
+    display: block;
+    background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title .year {
+    display: block;
+    color: var(--accent2);
+    -webkit-text-fill-color: var(--accent2);
+    font-size: 0.45em;
+    letter-spacing: 20px;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+
+  .hero-sub {
+    font-size: 1.34rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 20px;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.9s 0.6s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .meta-item { text-align: center; }
+  .meta-item .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.93rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .meta-item .lbl {
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 4px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.79rem;
+    letter-spacing: 3px;
+    font-family: 'Share Tech Mono', monospace;
+    animation: fadeIn 1s 1.5s ease both;
+    z-index: 1;
+    opacity: 0;
+  }
+
+  .scroll-arrow {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--accent));
+    animation: scrollDown 1.5s ease-in-out infinite;
+  }
+
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 6vw, 70px);
+    letter-spacing: 3px;
+    line-height: 1.05;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s 0.1s, transform 0.7s 0.1s;
+  }
+
+  .reveal .section-label,
+  .reveal .section-title { opacity: 1; transform: none; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s, transform 0.6s, border-color 0.3s;
+    cursor: default;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+
+  .info-card:hover {
+    border-color: rgba(0,229,255,0.4);
+    transform: translateY(-4px) !important;
+  }
+
+  .reveal .info-card { opacity: 1; transform: translateY(0); }
+  .reveal .info-card:nth-child(2) { transition-delay: 0.1s; }
+  .reveal .info-card:nth-child(3) { transition-delay: 0.2s; }
+  .reveal .info-card:nth-child(4) { transition-delay: 0.3s; }
+
+  .info-card .icon { font-size: 2.44rem; margin-bottom: 12px; }
+  .info-card .card-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .info-card .card-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: white;
+    line-height: 1.1;
+  }
+  .info-card .card-desc {
+    font-size: 1.0rem;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  .themes-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .theme-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.5s, transform 0.5s, background 0.3s;
+  }
+
+  .theme-item:hover {
+    background: rgba(0,229,255,0.07);
+    transform: scale(1.04) !important;
+  }
+
+  .theme-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px; width: 0;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .theme-item:hover::after { width: 100%; }
+
+  .reveal .theme-item { opacity: 1; transform: scale(1); }
+  .reveal .theme-item:nth-child(2) { transition-delay: 0.08s; }
+  .reveal .theme-item:nth-child(3) { transition-delay: 0.16s; }
+  .reveal .theme-item:nth-child(4) { transition-delay: 0.24s; }
+  .reveal .theme-item:nth-child(5) { transition-delay: 0.32s; }
+  .reveal .theme-item:nth-child(6) { transition-delay: 0.40s; }
+
+  .theme-icon { font-size: 2.68rem; margin-bottom: 12px; }
+  .theme-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+  .theme-desc { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+
+  .stats-section {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .stat-box {
+    text-align: center;
+    padding: 20px;
+    border-right: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .stat-box:last-child { border-right: none; }
+  .reveal .stat-box { opacity: 1; transform: none; }
+  .reveal .stat-box:nth-child(2) { transition-delay: 0.1s; }
+  .reveal .stat-box:nth-child(3) { transition-delay: 0.2s; }
+  .reveal .stat-box:nth-child(4) { transition-delay: 0.3s; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.27rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-num .unit { font-size: 0.5em; color: var(--accent2); }
+  .stat-label { font-size: 0.95rem; color: var(--muted); margin-top: 6px; letter-spacing: 1px; }
+
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -36px; top: 6px;
+    width: 10px; height: 10px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .reveal .tl-item { opacity: 1; transform: none; }
+  .reveal .tl-item:nth-child(2) { transition-delay: 0.15s; }
+  .reveal .tl-item:nth-child(3) { transition-delay: 0.30s; }
+  .reveal .tl-item:nth-child(4) { transition-delay: 0.45s; }
+  .reveal .tl-item:nth-child(5) { transition-delay: 0.60s; }
+
+  .tl-time {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .tl-title { font-weight: 700; font-size: 1.22rem; margin-bottom: 4px; }
+  .tl-desc { font-size: 1.0rem; color: var(--muted); line-height: 1.6; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .lx-inner { grid-template-columns: 1fr !important; }
+  }
+
+  .why-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, border-color 0.3s;
+  }
+  .why-item:hover { border-color: rgba(0,229,255,0.35); }
+  .reveal .why-item { opacity: 1; transform: none; }
+  .reveal .why-item:nth-child(2) { transition-delay: 0.1s; }
+  .reveal .why-item:nth-child(3) { transition-delay: 0.2s; }
+  .reveal .why-item:nth-child(4) { transition-delay: 0.3s; }
+
+  .why-icon { font-size: 1.95rem; flex-shrink: 0; }
+  .why-text strong { display: block; font-size: 1.12rem; margin-bottom: 4px; }
+  .why-text span { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+
+  .lx-section {
+    background: linear-gradient(135deg, rgba(0,229,255,0.05) 0%, rgba(255,107,0,0.05) 100%);
+    border: 1px solid var(--border);
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    z-index: 1;
+  }
+
+  .lx-section::before {
+    content: 'LX PANTOS';
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(0,229,255,0.04);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .lx-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .lx-tag {
+    display: inline-block;
+    background: var(--accent2);
+    color: white;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.79rem;
+    letter-spacing: 3px;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+
+  .lx-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.93rem;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .lx-desc { font-size: 1.07rem; color: var(--muted); line-height: 1.8; }
+
+  .lx-checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .lx-checklist li { display: flex; align-items: flex-start; gap: 12px; font-size: 1.04rem; line-height: 1.5; }
+  .lx-checklist li::before { content: '▶'; color: var(--accent); font-size: 0.75rem; margin-top: 4px; flex-shrink: 0; }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.83rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── 비교 테이블 ── */
+  .compare-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    font-size: 1.0rem;
+  }
+
+  .compare-table thead tr {
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .compare-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.83rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .compare-table th.highlight-col {
+    color: var(--accent);
+    background: rgba(0,229,255,0.05);
+  }
+
+  .compare-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+    line-height: 1.5;
+    color: #c8dde8;
+  }
+
+  .compare-table td.highlight-col {
+    background: rgba(0,229,255,0.04);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .compare-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .compare-table tr:hover td.highlight-col {
+    background: rgba(0,229,255,0.08);
+  }
+
+  .compare-table .row-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.83rem;
+    color: var(--accent2);
+    letter-spacing: 1px;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    background: rgba(0,229,255,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(0,229,255,0.25);
+    font-size: 0.79rem;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 1px;
+    margin: 2px 2px 2px 0;
+    white-space: nowrap;
+  }
+
+  .tag-pill.orange { background: rgba(255,107,0,0.12); color: var(--accent2); border-color: rgba(255,107,0,0.3); }
+  .tag-pill.green  { background: rgba(57,255,20,0.10);  color: var(--accent3); border-color: rgba(57,255,20,0.3); }
+
+  /* ── 차별점 섹션 ── */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .diff-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s, transform 0.6s, border-color 0.3s;
+  }
+
+  .diff-card:hover { border-color: rgba(0,229,255,0.4); transform: translateY(-3px) !important; }
+
+  .reveal .diff-card { opacity: 1; transform: translateY(0); }
+  .reveal .diff-card:nth-child(2) { transition-delay: 0.1s; }
+  .reveal .diff-card:nth-child(3) { transition-delay: 0.2s; }
+  .reveal .diff-card:nth-child(4) { transition-delay: 0.3s; }
+
+  .diff-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.27rem;
+    color: rgba(0,229,255,0.12);
+    line-height: 1;
+    position: absolute;
+    top: 16px; right: 20px;
+  }
+
+  .diff-icon { font-size: 2.2rem; margin-bottom: 12px; }
+
+  .diff-title {
+    font-weight: 700;
+    font-size: 1.22rem;
+    margin-bottom: 8px;
+    color: white;
+  }
+
+  .diff-body {
+    font-size: 0.98rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .diff-body strong { color: var(--accent); font-weight: 600; }
+
+  /* ── 세계지도 위치 비주얼 ── */
+  .map-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .map-pin {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .map-pin.modex-pin { border-color: rgba(0,229,255,0.4); }
+
+  .reveal .map-pin { opacity: 1; transform: none; }
+  .reveal .map-pin:nth-child(2) { transition-delay: 0.08s; }
+  .reveal .map-pin:nth-child(3) { transition-delay: 0.16s; }
+  .reveal .map-pin:nth-child(4) { transition-delay: 0.24s; }
+  .reveal .map-pin:nth-child(5) { transition-delay: 0.32s; }
+
+  .pin-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .map-pin-name { font-weight: 700; }
+  .map-pin-loc { color: var(--muted); font-family: 'Share Tech Mono', monospace; font-size: 0.79rem; margin-left: 4px; }
+
+  @media (max-width: 480px) {
+    .hero-meta { gap: 20px; }
+    .meta-item .val { font-size: 2.2rem; }
+    .stat-num { font-size: 3.05rem; }
+    .lx-section { padding: 30px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="badge">LIVE EVENT · ATLANTA, GA · 2026</div>
+
+  <h1 class="hero-title">
+    <span class="main-word">MODEX</span>
+    <span class="year">2026</span>
+  </h1>
+
+  <p class="hero-sub">물류·공급망·자동화 분야 북미 최대 박람회</p>
+
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="val">APR<br>13–16</div>
+      <div class="lbl">DATE</div>
+    </div>
+    <div class="meta-item">
+      <div class="val">GWCC</div>
+      <div class="lbl">VENUE · ATLANTA</div>
+    </div>
+    <div class="meta-item">
+      <div class="val">2년</div>
+      <div class="lbl">개최 주기</div>
+    </div>
+    <div class="meta-item">
+      <div class="val">MHI</div>
+      <div class="lbl">주최</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    SCROLL
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="overview">
+  <div class="section-label">// 01 · OVERVIEW</div>
+  <h2 class="section-title">MODEX란 무엇인가?</h2>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="icon">🏭</div>
+      <div class="card-title">FULL NAME</div>
+      <div class="card-val">Manufacturing &<br>Supply Chain</div>
+      <div class="card-desc">미국 물류·제조·공급망 전문 전시회. 2년마다 애틀랜타에서 개최되는 북미 최대 규모의 물류자동화 행사.</div>
+    </div>
+    <div class="info-card">
+      <div class="icon">🌐</div>
+      <div class="card-title">ORGANIZER</div>
+      <div class="card-val">MHI</div>
+      <div class="card-desc">Material Handling Institute가 주관. 1945년 설립된 미국 물류·자동화 산업협회로 수천 개 회원사 보유.</div>
+    </div>
+    <div class="info-card">
+      <div class="icon">📍</div>
+      <div class="card-title">VENUE</div>
+      <div class="card-val">Georgia World<br>Congress Center</div>
+      <div class="card-desc">조지아주 애틀랜타 다운타운 소재. 미국 내 최대 컨벤션센터 중 하나로 약 139만 sqft 규모.</div>
+    </div>
+    <div class="info-card">
+      <div class="icon">🔄</div>
+      <div class="card-title">HISTORY</div>
+      <div class="card-val">2012년<br>첫 개최</div>
+      <div class="card-desc">ProMat(시카고)와 함께 MHI의 양대 박람회. 홀수 해엔 ProMat, 짝수 해엔 MODEX 개최.</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-section">
+  <div class="stats-inner" id="stats">
+    <div class="stat-box">
+      <div class="stat-num"><span class="count-up" data-target="50000">0</span><span class="unit">+</span></div>
+      <div class="stat-label">참관객 수 (예상)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num"><span class="count-up" data-target="1000">0</span><span class="unit">+</span></div>
+      <div class="stat-label">참가 기업</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num"><span class="count-up" data-target="4">0</span><span class="unit">일</span></div>
+      <div class="stat-label">행사 기간</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num"><span class="count-up" data-target="200">0</span><span class="unit">+</span></div>
+      <div class="stat-label">무료 교육 세션</div>
+    </div>
+  </div>
+</div>
+
+<section id="themes">
+  <div class="section-label">// 02 · KEY THEMES</div>
+  <h2 class="section-title">2026 핵심 전시 테마</h2>
+
+  <div class="themes-wrap">
+    <div class="theme-item">
+      <div class="theme-icon">🤖</div>
+      <div class="theme-name">로보틱스 & AMR</div>
+      <div class="theme-desc">자율이동로봇, 협동로봇(Cobot), 피킹 로봇 등 창고 자동화 핵심 기술</div>
+    </div>
+    <div class="theme-item">
+      <div class="theme-icon">🏗️</div>
+      <div class="theme-name">AS/RS 자동화</div>
+      <div class="theme-desc">자동창고 시스템, 셔틀랙, 큐브스토리지(AutoStore 등) 최신 솔루션</div>
+    </div>
+    <div class="theme-item">
+      <div class="theme-icon">🧠</div>
+      <div class="theme-name">AI & WMS</div>
+      <div class="theme-desc">인공지능 기반 수요예측, 창고관리시스템(WMS), 공급망 가시성 플랫폼</div>
+    </div>
+    <div class="theme-item">
+      <div class="theme-icon">🚚</div>
+      <div class="theme-name">AGV / 무인지게차</div>
+      <div class="theme-desc">무인반송차량, 자율주행 지게차, 실내물류 자동화 운송 솔루션</div>
+    </div>
+    <div class="theme-item">
+      <div class="theme-icon">📦</div>
+      <div class="theme-name">첨단 포장 자동화</div>
+      <div class="theme-desc">자동 박스 조립, 봉인, 라벨링, e커머스 대응 고속 포장 시스템</div>
+    </div>
+    <div class="theme-item">
+      <div class="theme-icon">♻️</div>
+      <div class="theme-name">지속가능 물류</div>
+      <div class="theme-desc">탄소중립 물류센터 설계, 전동 MHE, 그린 공급망 전략</div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-label">// 03 · SCHEDULE</div>
+  <h2 class="section-title">MODEX 2026 일정</h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">APR 13 (MON) · DAY 1</div>
+      <div class="tl-title">🎤 개막 기조연설 — Home Depot CFO Richard McPhail</div>
+      <div class="tl-desc">오전 9시 기조연설 시작. 공급망 최전선의 교훈 주제. 전시 부스 오픈 첫날 (Hall A 9:00, Hall B·C 10:00).</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">APR 13–16 · DAILY</div>
+      <div class="tl-title">🏭 전시 부스 운영</div>
+      <div class="tl-desc">1,000개+ 글로벌 기업 부스 운영. AMR·로봇·WMS·AGV·포장자동화 등 전 분야 실물 시연. 3개 홀 600,000 sqft 규모.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">APR 13–16 · DAILY</div>
+      <div class="tl-title">📚 200+ 무료 교육 세션</div>
+      <div class="tl-desc">200개 이상의 무료 전문 세션 운영 (10:30~16:30, 45분 블록). 자동화 도입 전략·ROI 분석·공급망 리질리언스 등.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">APR 14 (TUE)</div>
+      <div class="tl-title">🤖 AI 기조연설 — Salim Ismail (OpenExO)</div>
+      <div class="tl-desc">AI와 지수함수적 조직(ExO) 방법론의 물류 적용 주제. 싱귤래리티 대학 설립 멤버이자 Yahoo 前 부사장의 발표.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">APR 15 (WED)</div>
+      <div class="tl-title">🏆 MHI Industry Night & 이노베이션 어워드</div>
+      <div class="tl-desc">MHI Innovation Award 시상식 및 업계 네트워킹 이벤트. 코미디언 Jim Gaffigan 공연. 2026 MHI 연간 산업 보고서 발표 (MHI CEO John Paxton · Deloitte).</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">APR 16 (THU) · CLOSING</div>
+      <div class="tl-title">🔚 폐막 (단축 운영)</div>
+      <div class="tl-desc">오전 9시~오후 1시 단축 운영 후 폐막. 2028 MODEX 예고.</div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-label">// 04 · WHY ATTEND</div>
+  <h2 class="section-title">참가해야 하는 이유</h2>
+
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">🔭</div>
+      <div class="why-text">
+        <strong>최신 기술 트렌드 파악</strong>
+        <span>로보틱스·AI·AGV 등 물류 자동화 최신 기술을 한 곳에서 직접 보고 비교 가능. 글로벌 기술 수준 벤치마킹.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🤝</div>
+      <div class="why-text">
+        <strong>벤더 미팅 & 솔루션 발굴</strong>
+        <span>1,000개 이상 기업이 한자리에. 도입 검토 솔루션의 실물 시연을 보고 벤더 담당자와 직접 협의 가능.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">📊</div>
+      <div class="why-text">
+        <strong>PoC · 투자 근거 확보</strong>
+        <span>자동화 도입 사례 발표 세션에서 ROI 데이터, 구축 사례, 리스크 관리 방법 등 실질 정보 수집.</span>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🌐</div>
+      <div class="why-text">
+        <strong>글로벌 네트워크 구축</strong>
+        <span>북미·유럽·아시아 물류 전문가 5만 명 이상 집결 예상. 파트너십, 공동 개발, 협력 기회 탐색의 최적 장.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lx-section" id="lx">
+  <div class="lx-inner">
+    <div>
+      <div class="lx-tag">LX PANTOS · 참관 포인트</div>
+      <h3 class="lx-title">우리가 주목해야 할<br>핵심 아젠다</h3>
+      <p class="lx-desc">LX판토스는 3PL 물류 혁신 리더로서 MODEX 2026에서 아래 분야의 기술 동향 및 협력 가능성을 집중 파악할 필요가 있습니다.</p>
+    </div>
+    <ul class="lx-checklist">
+      <li>층간 자율이동 솔루션 — AMR·리프트 연동 AGV 최신 기술 벤치마킹 (PoC 연계)</li>
+      <li>WMS / FMS 통합 플랫폼 — 국내 PoC 시스템과의 인터페이스 호환성 검토</li>
+      <li>스마트 물류센터 레이아웃 — 수직 공간 활용 자동화 설계 사례 수집</li>
+      <li>글로벌 3PL 자동화 전략 — 경쟁사(DHL, DB Schenker 등) 기술 도입 현황 파악</li>
+      <li>지속가능 물류 트렌드 — ESG 경영 연계 물류센터 친환경 솔루션 조사</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── 세계 주요 박람회 비교 ── -->
+<section id="compare">
+  <div class="section-label">// 05 · GLOBAL COMPARISON</div>
+  <h2 class="section-title">세계 주요 물류자동화 박람회 비교</h2>
+
+  <div class="map-row">
+    <div class="map-pin modex-pin">
+      <div class="pin-dot" style="background:#00e5ff;"></div>
+      <span class="map-pin-name">MODEX</span>
+      <span class="map-pin-loc">🇺🇸 애틀랜타</span>
+    </div>
+    <div class="map-pin">
+      <div class="pin-dot" style="background:#ff6b00;"></div>
+      <span class="map-pin-name">LogiMAT</span>
+      <span class="map-pin-loc">🇩🇪 슈투트가르트</span>
+    </div>
+    <div class="map-pin">
+      <div class="pin-dot" style="background:#a855f7;"></div>
+      <span class="map-pin-name">HANNOVER MESSE</span>
+      <span class="map-pin-loc">🇩🇪 하노버</span>
+    </div>
+    <div class="map-pin">
+      <div class="pin-dot" style="background:#39ff14;"></div>
+      <span class="map-pin-name">ProMat</span>
+      <span class="map-pin-loc">🇺🇸 시카고</span>
+    </div>
+    <div class="map-pin">
+      <div class="pin-dot" style="background:#f59e0b;"></div>
+      <span class="map-pin-name">TOC Asia</span>
+      <span class="map-pin-loc">🇸🇬 싱가포르</span>
+    </div>
+  </div>
+
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="min-width:110px;">구분</th>
+          <th class="highlight-col" style="min-width:140px;">⭐ MODEX 2026</th>
+          <th style="min-width:130px;">LogiMAT</th>
+          <th style="min-width:150px;">HANNOVER MESSE<br><span style="font-size: 0.75rem;opacity:0.7;">(구 CeMAT 통합)</span></th>
+          <th style="min-width:120px;">ProMat</th>
+          <th style="min-width:120px;">TOC Asia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label">개최지</td>
+          <td class="highlight-col">🇺🇸 미국 애틀랜타</td>
+          <td>🇩🇪 독일 슈투트가르트</td>
+          <td>🇩🇪 독일 하노버</td>
+          <td>🇺🇸 미국 시카고</td>
+          <td>🇸🇬 싱가포르</td>
+        </tr>
+        <tr>
+          <td class="row-label">주최</td>
+          <td class="highlight-col">MHI</td>
+          <td>EUROEXPO Messe</td>
+          <td>Deutsche Messe AG</td>
+          <td>MHI</td>
+          <td>Informa Markets</td>
+        </tr>
+        <tr>
+          <td class="row-label">개최 주기</td>
+          <td class="highlight-col">격년 (짝수해)</td>
+          <td>매년 (3월)</td>
+          <td>매년 (3~4월)</td>
+          <td>격년 (홀수해)</td>
+          <td>매년 (11월)</td>
+        </tr>
+        <tr>
+          <td class="row-label">규모 (참관객)</td>
+          <td class="highlight-col"><span class="tag-pill">5만 명+ (예상)</span></td>
+          <td><span class="tag-pill">약 65,000명</span><br><span style="font-size: 0.79rem;color:var(--muted);">2025년 실적</span></td>
+          <td><span class="tag-pill">약 130,000명</span><br><span style="font-size: 0.79rem;color:var(--muted);">전체 산업박람회 기준</span></td>
+          <td><span class="tag-pill">약 52,000명</span><br><span style="font-size: 0.79rem;color:var(--muted);">2025년 실적</span></td>
+          <td><span class="tag-pill">약 2,000명</span><br><span style="font-size: 0.79rem;color:var(--muted);">소규모 전문 행사</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">참가 기업</td>
+          <td class="highlight-col"><span class="tag-pill">1,000개+</span></td>
+          <td><span class="tag-pill">약 1,600개</span></td>
+          <td><span class="tag-pill">4,000개+</span><br><span style="font-size: 0.79rem;color:var(--muted);">전 산업 포함</span></td>
+          <td><span class="tag-pill">약 1,160개</span></td>
+          <td><span class="tag-pill">100개+</span></td>
+        </tr>
+        <tr>
+          <td class="row-label">성격 / 특징</td>
+          <td class="highlight-col">북미 물류·공급망 자동화 특화, 실물 라이브 데모 중심</td>
+          <td>유럽 최대 내부물류(Intralogistics) 전문 전시회. 매년 개최로 연속성 강점</td>
+          <td>제조·에너지·물류를 아우르는 종합 산업 박람회. 2018년부터 CeMAT을 Logistics 섹션으로 통합</td>
+          <td>MODEX 자매 행사 (동일 주최 MHI). 홀수해 시카고 개최로 격년 연속 추적 가능</td>
+          <td>항만·컨테이너 터미널 자동화 특화. 아시아·태평양 해운 물류 전문가 네트워크</td>
+        </tr>
+        <tr>
+          <td class="row-label">주요 카테고리</td>
+          <td class="highlight-col">
+            <span class="tag-pill">AMR/AGV</span>
+            <span class="tag-pill">WMS</span>
+            <span class="tag-pill">AS/RS</span>
+            <span class="tag-pill">포장자동화</span>
+          </td>
+          <td>
+            <span class="tag-pill orange">내부물류</span>
+            <span class="tag-pill orange">소팅</span>
+            <span class="tag-pill orange">물류IT</span>
+          </td>
+          <td>
+            <span class="tag-pill" style="color:#a855f7;border-color:rgba(168,85,247,0.35);background:rgba(168,85,247,0.1);">산업자동화</span>
+            <span class="tag-pill" style="color:#a855f7;border-color:rgba(168,85,247,0.35);background:rgba(168,85,247,0.1);">에너지</span>
+            <span class="tag-pill" style="color:#a855f7;border-color:rgba(168,85,247,0.35);background:rgba(168,85,247,0.1);">물류</span>
+          </td>
+          <td>
+            <span class="tag-pill green">로보틱스</span>
+            <span class="tag-pill green">SCM</span>
+            <span class="tag-pill green">AI</span>
+          </td>
+          <td>
+            <span class="tag-pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.1);">항만</span>
+            <span class="tag-pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.1);">터미널</span>
+            <span class="tag-pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.1);">해운IT</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="row-label">교육 세션</td>
+          <td class="highlight-col">200개+ (무료, MHI 주관)</td>
+          <td>Trade Forum · Innovation Forum 병행</td>
+          <td>대규모 컨퍼런스 및 기조연설</td>
+          <td>215개+ (무료, 동일 MHI 체계)</td>
+          <td>CSC Live · TECH TOC 컨퍼런스</td>
+        </tr>
+        <tr>
+          <td class="row-label">물류자동화 집중도</td>
+          <td class="highlight-col"><span class="tag-pill">★★★★★ 전문 특화</span></td>
+          <td><span class="tag-pill orange">★★★★☆ 내부물류 특화</span></td>
+          <td><span class="tag-pill" style="color:#a855f7;border-color:rgba(168,85,247,0.35);background:rgba(168,85,247,0.1);">★★★☆☆ 물류는 일부</span></td>
+          <td><span class="tag-pill green">★★★★★ 전문 특화</span></td>
+          <td><span class="tag-pill" style="color:#f59e0b;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.1);">★★★☆☆ 항만 특화</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── MODEX 차별점 ── -->
+<section id="diff">
+  <div class="section-label">// 06 · MODEX DIFFERENTIATORS</div>
+  <h2 class="section-title">MODEX만의 차별점</h2>
+
+  <div class="diff-grid">
+    <div class="diff-card">
+      <div class="diff-num">01</div>
+      <div class="diff-icon">🌎</div>
+      <div class="diff-title">북미 최대 공급망 생태계 접근</div>
+      <div class="diff-body">
+        미국·캐나다·멕시코를 잇는 <strong>북미 물류 공급망 의사결정자</strong>가 한자리에 모이는 유일한 무대. 아마존, 월마트, 페덱스 등 세계 최대 유통·물류 기업의 구매 담당자가 직접 참관. 유럽 박람회 대비 <strong>북미 시장 진출 레버리지</strong>가 압도적.
+      </div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">02</div>
+      <div class="diff-icon">⚙️</div>
+      <div class="diff-title">실물 작동 시연 (Live Demo) 문화</div>
+      <div class="diff-body">
+        전시 부스에서 <strong>실제 로봇·컨베이어·AGV가 작동</strong>하는 라이브 데모가 핵심. 카탈로그나 동영상이 아닌 현장 작동을 직접 눈으로 확인 가능. LogiMAT·Hannover Messe 대비 <strong>북미 시장 구매자와 기술 공급자 간 직거래 밀도</strong>가 높고, 구매 의사결정으로 이어지는 속도가 빠름.
+      </div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">03</div>
+      <div class="diff-icon">🎓</div>
+      <div class="diff-title">MHI 인증 교육 프로그램 연계</div>
+      <div class="diff-body">
+        단순 전시를 넘어 <strong>200개 이상의 무료 전문 교육 세션</strong>이 박람회와 동시 운영. 45분 블록 단위로 공급망 전략, 자동화 ROI, 디지털 트랜스포메이션 등 실무 중심 커리큘럼 제공. 직원 역량 개발과 네트워킹을 동시에 달성할 수 있는 구조는 <strong>타 박람회 대비 독보적 강점</strong>.
+      </div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">04</div>
+      <div class="diff-icon">🔗</div>
+      <div class="diff-title">ProMat과의 격년 교차 개최 체계</div>
+      <div class="diff-body">
+        MHI가 주관하는 <strong>ProMat(시카고, 홀수해)와 짝수해에 교차 개최</strong>되어 매년 미국 내 최신 물류 트렌드를 추적 가능. 두 행사가 같은 주최자·동일 플랫폼으로 운영되므로 <strong>연속성 있는 벤더 관계 관리</strong>와 기술 추적이 용이.
+      </div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">05</div>
+      <div class="diff-icon">🤖</div>
+      <div class="diff-title">e커머스 풀필먼트 자동화 집중도</div>
+      <div class="diff-body">
+        유럽 박람회가 전통 제조·중공업 물류에 강점을 보이는 반면, MODEX는 <strong>e커머스 붐에 대응하는 풀필먼트 자동화</strong>—고속 소팅, 라스트마일 기술, 마이크로 풀필먼트—에 압도적으로 집중. 온라인 유통 성장과 맞닿은 <strong>현재진행형 수요</strong> 반영.
+      </div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-num">06</div>
+      <div class="diff-icon">🏆</div>
+      <div class="diff-title">MHI 이노베이션 어워드</div>
+      <div class="diff-body">
+        행사 4일차 저녁 <strong>MHI Industry Night</strong>에서 MHI Innovation Award 시상. 당해 가장 혁신적인 기술·솔루션을 공식 선정·발표. 수상 기업의 기술 방향이 <strong>향후 2년간 업계 기술 로드맵</strong>의 기준점이 되므로, 투자 및 PoC 우선순위 설정에 직접 활용 가능. (2024년 234개 출품작 중 선정)
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>MODEX 2026 · APR 13–16 · GEORGIA WORLD CONGRESS CENTER · ATLANTA, GA</p>
+  <p style="margin-top:8px;">주관: <a href="https://www.mhi.org" target="_blank">MHI (Material Handling Institute)</a> &nbsp;|&nbsp; 공식 사이트: <a href="https://www.modexshow.com" target="_blank">modexshow.com</a></p>
+  <p style="margin-top:16px; font-size: 0.73rem; opacity:0.5;">본 인포그래픽은 LX판토스 내부 참고용으로 제작되었습니다.</p>
+</footer>
+
+<script>
+  // 스크롤 reveal 애니메이션
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('reveal');
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('section, .stats-section, .lx-section').forEach(el => {
+    observer.observe(el);
+  });
+
+  // 비교 테이블 행 순차 등장
+  const tableObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const rows = e.target.querySelectorAll('tbody tr');
+        rows.forEach((row, i) => {
+          row.style.opacity = '0';
+          row.style.transform = 'translateX(-12px)';
+          row.style.transition = `opacity 0.45s ${i * 0.07}s, transform 0.45s ${i * 0.07}s`;
+          setTimeout(() => { row.style.opacity = '1'; row.style.transform = 'none'; }, 50);
+        });
+        tableObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  const tableEl = document.querySelector('.compare-wrap');
+  if (tableEl) tableObserver.observe(tableEl);
+
+  // 숫자 카운트업 애니메이션
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const duration = 1600;
+    const start = performance.now();
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString();
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target.toLocaleString();
+    }
+    requestAnimationFrame(update);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('reveal');
+        e.target.querySelectorAll('.count-up').forEach(animateCounter);
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsEl = document.getElementById('stats');
+  if (statsEl) statsObserver.observe(statsEl);
+</script>
+</body>
+</html>
